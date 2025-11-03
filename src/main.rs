@@ -9,8 +9,7 @@ fn celcius(temperature: i32) -> i32 {
     (temperature * 9 / 5) + 32
 }
 
-fn main() {
-    println!("Transformador de Grados Fahrenheit y Celcius \n");
+fn aplication_loop() {
     loop {
         let mut eleccion: String = String::new();
         println!(
@@ -50,27 +49,37 @@ fn main() {
         }
         println!("Ingrese grados {} : ", medida_inicial);
 
-        loop {
-            let mut temperature = String::new();
-            io::stdin()
-                .read_line(&mut temperature)
-                .expect("failed to read line");
-
-            let temperature: i32 = match temperature.trim().parse() {
-                Ok(num) => num,
-                Err(_) => {
-                    println!("Ingrese un número valido");
-                    continue;
-                }
-            };
-
-            println!(
-                "\n Los grados {} son :  {} \n\n",
-                medida_final,
-                mi_funcion(temperature)
-            );
-            thread::sleep(Duration::from_millis(800));
-            break;
-        }
+        question_loop(medida_final, mi_funcion);
     }
+}
+
+fn question_loop(medida_final: &str, mi_funcion: fn(i32) -> i32) {
+    loop {
+        let mut temperature = String::new();
+        io::stdin()
+            .read_line(&mut temperature)
+            .expect("failed to read line");
+
+        let temperature: i32 = match temperature.trim().parse() {
+            Ok(num) => num,
+            Err(_) => {
+                println!("Ingrese un número valido");
+                continue;
+            }
+        };
+
+        println!(
+            "\n Los grados {} son :  {} \n\n",
+            medida_final,
+            mi_funcion(temperature)
+        );
+        thread::sleep(Duration::from_millis(800));
+        break;
+    }
+}
+
+fn main() {
+    println!("Transformador de Grados Fahrenheit y Celcius \n");
+
+    aplication_loop();
 }
